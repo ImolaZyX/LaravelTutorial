@@ -8,10 +8,10 @@ use Illuminate\Support\Facades\Auth;
 class HomeController extends Controller
 {
     /**
-     *  ホームページを表示するコントローラー
-     *  
-     *  GET /
-     *  @return \Illuminate\View\View
+     * ホームページを表示する
+     *
+     * GET /
+     * @return \Illuminate\Contracts\Support\Renderable
      */
     public function index()
     {
@@ -25,7 +25,7 @@ class HomeController extends Controller
         }
 
         return redirect()->route('tasks.index', [
-            'id' => $folder->id,
+            'folder' => $folder->id,
         ]);
     }
 }
